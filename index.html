@@ -5,25 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>University Portal</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fa; color: #1c2430; }
-  header { background: #1f3a5f; color: #fff; padding: 32px 24px 16px; text-align: center; }
-  header h1 { margin: 0 0 8px; }
-  nav { background: #172b46; padding: 10px; text-align: center; }
-  nav a { color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px; }
-  nav a:hover { text-decoration: underline; }
-  main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
-  .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 18px;
-          box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-  .card h2 { margin-top: 0; color: #1f3a5f; }
-  ul { padding-left: 20px; line-height: 1.8; }
-  footer { background: #1f3a5f; color: #fff; text-align: center; padding: 16px; font-size: 14px; }
+  :root {
+    --navy: #0f1b3d;
+    --blue: #3b5bdb;
+    --violet: #7048e8;
+    --teal: #12b886;
+    --ink: #1b2236;
+    --muted: #5c6580;
+    --bg: #f3f5fb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ---------- Hero ---------- */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--violet) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 90px 20px 110px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before, header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  header::before { width: 320px; height: 320px; top: -120px; left: -80px; }
+  header::after  { width: 420px; height: 420px; bottom: -220px; right: -100px; }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  header h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin: 0 0 12px;
+    letter-spacing: 1px;
+    position: relative;
+  }
+  header p { font-size: 1.15rem; margin: 0 auto 28px; max-width: 560px; opacity: 0.92; position: relative; }
+  .btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--blue);
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3); }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(15, 27, 61, 0.92);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    padding: 6px 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+  nav a {
+    color: #dfe6ff;
+    text-decoration: none;
+    display: inline-block;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: #fff; border-bottom-color: var(--teal); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1000px; margin: -50px auto 40px; padding: 0 20px; position: relative; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(15, 27, 61, 0.1);
+    border-top: 5px solid var(--blue);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 16px 38px rgba(15, 27, 61, 0.18); }
+  .card.teal  { border-top-color: var(--teal); }
+  .card.violet { border-top-color: var(--violet); }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--navy); }
+  .card p { margin: 6px 0; color: var(--muted); }
+  .icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+    background: #e8edff;
+  }
+
+  /* ---------- Lists ---------- */
+  ul.depts { list-style: none; padding: 0; margin: 10px 0 0; display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  ul.depts li {
+    background: #f1f4ff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--blue);
+    font-weight: 500;
+  }
+  ol.steps { padding-left: 20px; color: var(--muted); }
+  ol.steps li { margin: 6px 0; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: linear-gradient(135deg, var(--navy), #1b2a5e);
+    color: #cfd8ff;
+    text-align: center;
+    padding: 34px 20px;
+    font-size: 14px;
+  }
+  footer strong { color: #fff; display: block; font-size: 16px; margin-bottom: 6px; }
 </style>
 </head>
 <body>
-<header>
+
+<header id="home">
+  <span class="badge">Cloud Computing Lab</span>
   <h1>University Portal</h1>
   <p>Welcome to the Cloud Computing practical website.</p>
+  <a class="btn" href="#registration">Register Now</a>
 </header>
+
 <nav>
   <a href="#home">Home</a>
   <a href="#services">Student Services</a>
@@ -31,34 +161,58 @@
   <a href="#departments">Departments</a>
   <a href="#contact">Contact Us</a>
 </nav>
+
 <main>
-  <div class="card" id="home">
-    <h2>Department of Computer Science</h2>
-    <p>Learning cloud technologies through practical activities.</p>
-  </div>
-  <div class="card" id="services">
-    <h2>Student Services</h2>
-    <p>Library access, academic advising and career counselling are available to all students.</p>
-  </div>
-  <div class="card" id="registration">
-    <h2>Student Registration</h2>
-    <p>New students can register for courses online at the start of each semester.</p>
-  </div>
-  <div class="card" id="departments">
-    <h2>Academic Departments</h2>
-    <ul>
-      <li>Computer Science</li>
-      <li>Software Engineering</li>
-      <li>Information Technology</li>
-      <li>Electrical Engineering</li>
-    </ul>
-  </div>
-  <div class="card" id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: info@university.example</p>
-    <p>Phone: +92 000 0000000</p>
+  <div class="grid">
+
+    <div class="card wide">
+      <div class="icon">&#127891;</div>
+      <h2>Department of Computer Science</h2>
+      <p>Learning cloud technologies through practical activities.</p>
+    </div>
+
+    <div class="card teal" id="services">
+      <div class="icon">&#128218;</div>
+      <h2>Student Services</h2>
+      <p>Library access, academic advising and career counselling are available to all students.</p>
+    </div>
+
+    <div class="card violet" id="registration">
+      <div class="icon">&#128221;</div>
+      <h2>Student Registration</h2>
+      <p>New students can register for courses online at the start of each semester.</p>
+      <ol class="steps">
+        <li>Create your student account</li>
+        <li>Choose your courses</li>
+        <li>Confirm your registration</li>
+      </ol>
+    </div>
+
+    <div class="card wide" id="departments">
+      <div class="icon">&#127963;</div>
+      <h2>Academic Departments</h2>
+      <ul class="depts">
+        <li>Computer Science</li>
+        <li>Software Engineering</li>
+        <li>Information Technology</li>
+        <li>Electrical Engineering</li>
+      </ul>
+    </div>
+
+    <div class="card teal wide" id="contact">
+      <div class="icon">&#9993;</div>
+      <h2>Contact Us</h2>
+      <p>Email: info@university.example</p>
+      <p>Phone: +92 000 0000000</p>
+    </div>
+
   </div>
 </main>
-<footer>Department of Computer Science | Cloud Computing Lab</footer>
+
+<footer>
+  <strong>Department of Computer Science</strong>
+  University Portal | Cloud Computing Lab
+</footer>
+
 </body>
 </html>
